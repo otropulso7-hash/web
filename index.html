@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otro Pulso · Centro de pensamiento</title>
+<meta name="description" content="Otro Pulso: espacio de análisis, discusión y formación para fortalecer el debate público desde una perspectiva democrática.">
+<link rel="icon" href="assets/logo-cerebro.png">
+<style>
+/* ===== 1. TOKENS (editar colores y tipografías aquí) ===== */
+:root{
+  --azul:#16294a; --azul-2:#22416c; --amarillo:#f2c94c; --fondo:#f3f5f8; --blanco:#fff;
+  --tinta:#17202e; --gris:#5d6878; --linea:#d5dbe4;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --ancho:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--fondo);color:var(--tinta);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.wrap{max-width:var(--ancho);margin:0 auto;padding:0 24px}
+.tag{display:inline-block;font:700 .72rem/1 var(--sans);letter-spacing:.12em;padding:.4rem .6rem;background:var(--amarillo);color:var(--azul)}
+.demo{font:600 .72rem var(--sans);color:var(--gris);border:1px dashed var(--gris);padding:.2rem .5rem;margin-left:.5rem;display:inline-block}
+.btn{display:inline-block;font:700 .95rem var(--sans);padding:.9rem 1.5rem;background:var(--amarillo);color:var(--azul);border:0;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.btn.sec{background:transparent;color:var(--azul);border:2px solid var(--azul)}
+.sec-title{font:700 clamp(2.2rem,5vw,3.6rem)/1.05 var(--serif);color:var(--azul);margin-bottom:1rem}
+.bar{border-left:5px solid var(--amarillo);padding-left:14px}
+.placeholder{background:#fff7d6;border:1px dashed #b89b2c;padding:.15rem .4rem;font-size:.85em;color:#6a5600}
+
+/* ===== 2. ENCABEZADO ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(22,41,74,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font:700 1.35rem var(--serif)}
+.brand img{height:42px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--amarillo)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* ===== 3. PORTADA ===== */
+.hero{min-height:100svh;background:linear-gradient(rgba(22,41,74,.72),rgba(22,41,74,.86)),url(assets/textura-azul.jpg) center/cover;color:#fff;display:flex;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero small{display:block;color:var(--amarillo);font:700 .9rem var(--sans);letter-spacing:.2em;margin-bottom:1.2rem}
+.hero h1{font:700 clamp(3.4rem,9vw,7.2rem)/.92 var(--serif);letter-spacing:-.02em}
+.hero h2{font:italic 400 clamp(1.3rem,2.6vw,1.9rem) var(--serif);margin:1.4rem 0;color:var(--amarillo)}
+.hero p{max-width:52ch;font-size:1.1rem;opacity:.92;margin-bottom:2rem}
+.hero .logo{width:100%;max-width:440px;margin:auto;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}
+
+/* ===== 4. QUIÉNES SOMOS ===== */
+.about{padding:110px 0;background:var(--blanco)}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:2.5rem}
+.about h3{font:700 1.6rem var(--serif);color:var(--azul);margin-bottom:.6rem}
+.about p{margin-bottom:1rem;max-width:62ch}
+.values{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3.5rem;border-top:3px solid var(--azul)}
+.values div{padding:1.2rem 1rem 0 0}
+.values b{display:block;font:700 1.15rem var(--serif);color:var(--azul)}
+.values span{font-size:.9rem;color:var(--gris)}
+
+/* ===== 5. PUBLICACIONES ===== */
+.pubs{padding:110px 0}
+.feat{display:grid;grid-template-columns:1.3fr 1fr;background:var(--azul);color:#fff;text-decoration:none;margin-top:2rem;overflow:hidden}
+.feat img{width:100%;height:100%;object-fit:cover;min-height:340px;transition:transform .8s}
+.feat:hover img{transform:scale(1.03)}
+.feat .im{overflow:hidden}
+.feat .tx{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.feat h3{font:700 clamp(1.9rem,3.4vw,2.8rem)/1.05 var(--serif)}
+.feat .sub{color:var(--amarillo);font:italic 1.15rem var(--serif)}
+.meta{font-size:.85rem;opacity:.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.card{background:var(--blanco);padding:26px;border-top:4px solid var(--azul);text-decoration:none;display:flex;flex-direction:column;gap:.8rem;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(22,41,74,.14);border-top-color:var(--amarillo)}
+.card h3{font:700 1.45rem/1.15 var(--serif);color:var(--azul)}
+.card p{color:var(--gris);font-size:.95rem}
+.card .meta{margin-top:auto;color:var(--gris)}
+.more{text-align:center;margin-top:2.5rem}
+
+/* ===== 6. COLABORAR / REGISTRO / REDES ===== */
+.collab{background:var(--amarillo);padding:90px 0}
+.collab .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.collab .sec-title{margin:0}
+.collab p{margin-bottom:1rem;max-width:56ch}
+.collab .btn{background:var(--azul);color:#fff}
+.reg{background:linear-gradient(rgba(22,41,74,.9),rgba(22,41,74,.94)),url(assets/textura-azul.jpg) center/cover;color:#fff;padding:100px 0;text-align:center}
+.reg .sec-title{color:#fff}
+.reg p{max-width:58ch;margin:0 auto 2rem;opacity:.92}
+form{display:flex;gap:10px;max-width:560px;margin:0 auto;flex-wrap:wrap}
+form input{flex:1 1 260px;padding:.95rem 1rem;font:1rem var(--sans);border:2px solid transparent;border-radius:0}
+form input.err{border-color:#ff6b6b}
+.msg{min-height:1.6em;margin-top:1rem;font-weight:600}
+.social{padding:80px 0;background:var(--blanco);text-align:center}
+.social ul{list-style:none;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:1.8rem}
+.social a{display:block;padding:1rem 2rem;border:2px solid var(--azul);text-decoration:none;font-weight:700;color:var(--azul);transition:.2s}
+.social a:hover{background:var(--azul);color:#fff}
+
+/* ===== 7. PIE ===== */
+footer{background:var(--azul);color:#fff;padding:64px 0 28px}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer img{height:64px;margin-bottom:.8rem}
+footer h4{color:var(--amarillo);font-size:.9rem;margin-bottom:.8rem}
+footer ul{list-style:none}footer li{margin:.35rem 0}
+footer a{text-decoration:none;opacity:.9}footer a:hover{text-decoration:underline}
+footer .c{border-top:1px solid rgba(255,255,255,.2);margin-top:40px;padding-top:20px;font-size:.85rem;opacity:.8}
+
+/* ===== 8. ARTÍCULO ===== */
+.articulo{display:none;padding-top:66px;background:var(--blanco)}
+body.leyendo #home{display:none}.articulo.activo{display:block}
+.ah{background:var(--azul);color:#fff;padding:60px 0 50px}
+.ah h1{font:700 clamp(2.2rem,5.5vw,4rem)/1.05 var(--serif);margin:1rem 0;max-width:20ch}
+.ah .sub{color:var(--amarillo);font:italic 1.4rem var(--serif)}
+.art{max-width:720px;margin:0 auto;padding:48px 24px 80px;font:1.15rem/1.8 var(--serif)}
+.art p{margin-bottom:1.3rem}
+.art h2{font:700 1.8rem/1.2 var(--serif);color:var(--azul);margin:2.6rem 0 1rem;border-left:5px solid var(--amarillo);padding-left:14px}
+.art figure{margin:2rem -80px}
+.art figure img{width:100%;height:auto}
+.art .src{font:.85rem var(--sans);color:var(--gris);margin:-.6rem 0 1.6rem}
+.art figcaption{font:.85rem var(--sans);color:var(--gris);margin-top:.5rem}
+.art .lead{font-size:1.3rem;color:var(--azul)}
+.art .quote{background:var(--azul);color:#fff;padding:1.4rem 1.6rem;border-left:6px solid var(--amarillo);font-style:italic}
+.fuentes{font:.92rem/1.6 var(--sans);color:var(--gris);padding-left:1.2rem}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin:2rem 0}
+.share .btn{padding:.6rem 1rem;font-size:.85rem}
+.cover{max-width:1000px;margin:-1px auto 0;padding:0 24px}
+
+/* ===== 9. ANIMACIONES (scroll reveal discreto) ===== */
+.js .rv{opacity:0;filter:blur(8px);transform:translateY(14px);transition:opacity .9s ease,filter .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;filter:none;transform:none;transition:none}*{transition:none!important}}
+
+/* ===== 10. RESPONSIVO ===== */
+@media (max-width:900px){
+  .burger{display:block}
+  nav{position:absolute;top:66px;left:0;right:0;background:var(--azul);display:none;padding:12px 24px 24px}
+  nav.open{display:block}nav ul{flex-direction:column;gap:6px}nav a{display:block;padding:.7rem 0}
+  .hero .wrap,.feat,.about .grid,.collab .wrap{grid-template-columns:1fr}
+  .hero .logo{max-width:220px;order:-1;margin:0}
+  .cards{grid-template-columns:1fr}.values{grid-template-columns:1fr 1fr}
+  footer .g{grid-template-columns:1fr 1fr}.art figure{margin:2rem 0}
+  .feat .tx{padding:26px}.about,.pubs{padding:70px 0}
+}
+@media (max-width:480px){footer .g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><img src="assets/logo-cerebro.png" alt="Logo de Otro Pulso"> Otro Pulso</a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#publicaciones">Publicaciones</a></li>
+        <li><a href="#quienes-somos">Quiénes somos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+<!-- ===== PORTADA ===== -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <small class="rv">POLÍTICA · ECONOMÍA · SOCIEDAD</small>
+      <h1 class="rv">Otro<br>Pulso</h1>
+      <h2 class="rv">Ideas para comprender el presente.</h2>
+      <p class="rv">Un espacio de análisis, discusión y formación que busca fortalecer el debate público desde una perspectiva democrática, con reflexión crítica sobre los desafíos políticos, económicos, sociales y educativos de Chile.</p>
+      <a class="btn rv" href="#publicaciones">Leer publicaciones</a>
+    </div>
+    <img class="logo rv" src="assets/logo-cerebro.png" alt="Cerebro ilustrado, símbolo de Otro Pulso">
+  </div>
+</section>
+
+<!-- ===== QUIÉNES SOMOS ===== -->
+<section class="about" id="quienes-somos">
+  <div class="wrap">
+    <h2 class="sec-title rv">Quiénes somos</h2>
+    <p class="rv" style="font-size:1.2rem;max-width:70ch">Otro Pulso es un espacio de análisis, discusión y formación que nace con el objetivo de fortalecer el debate público desde una perspectiva democrática, promoviendo la reflexión crítica sobre los principales desafíos políticos, económicos, sociales y educativos del país.<br><br>Más que un medio de difusión, Otro Pulso busca construir una comunidad de personas interesadas en comprender la contingencia con profundidad, generar contenido basado en evidencia y fomentar una cultura de diálogo respetuoso. A través de columnas, análisis, investigaciones y actividades de formación, busca acercar temas complejos a la ciudadanía y al público general de manera clara, rigurosa y accesible.</p>
+    <div class="grid">
+      <div class="rv bar"><h3>Misión</h3><p>Analizar y discutir los desafíos políticos, económicos, sociales y educativos de Chile, generando contenido basado en evidencia y actividades de formación que acerquen los temas complejos al público general de manera clara, rigurosa y accesible.</p></div>
+      <div class="rv bar"><h3>Visión</h3><p>Ser un espacio abierto de reflexión y encuentro, donde personas de distintos ámbitos, generaciones y trayectorias debatan ideas con respeto y participen activamente en la vida pública, contribuyendo a una democracia más sólida.</p></div>
+    </div>
+    <div class="values rv">
+      <div><b>Debate público informado</b></div>
+      <div><b>Investigación y evidencia</b></div>
+      <div><b>Pensamiento crítico</b></div>
+      <div><b>Pluralismo y diálogo</b></div>
+      <div><b>Compromiso democrático</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PUBLICACIONES ===== -->
+<section class="pubs" id="publicaciones">
+  <div class="wrap">
+    <h2 class="sec-title rv">Publicaciones</h2>
+    <p class="rv" style="color:var(--gris)">Ordenadas de la más reciente a la más antigua.</p>
+
+    <a class="feat rv" href="#art-mondaca">
+      <div class="im"><img src="assets/mondaca-portada.jpg" alt="Sede de la FECh durante una jornada nocturna"></div>
+      <div class="tx">
+        <span><span class="tag">COLUMNA</span></span>
+        <h3>¿Por qué volvió a participar el 50% del estudiantado en las elecciones FECh?</h3>
+        <p class="sub">Una columna de Tomás Mondaca, Consejero FECH JGM.</p>
+        <p>La participación en las elecciones FECh volvió a cerca del 50%. ¿Qué explica el cambio y qué desafíos abre para el movimiento estudiantil?</p>
+        <p class="meta">Tomás Mondaca · 7 de agosto de 2026</p>
+        <span class="btn" style="align-self:flex-start">Leer columna</span>
+      </div>
+    </a>
+
+    <div class="cards">
+      <a class="card rv" href="#art-cep"><span><span class="tag">ANÁLISIS</span></span><h3>¿A quién contrataríamos para administrar Chile?</h3><p>Análisis de la encuesta CEP: qué buscan los chilenos en sus líderes y qué perfil exige gobernar el país.</p><p class="meta">Javiera Correa Baeza · 30 de junio de 2026</p></a>
+      <a class="card rv" href="#articulo"><span><span class="tag">ANÁLISIS</span></span><h3>¿La reforma de Bachelet frenó el crecimiento?</h3><p>Análisis de un sesgo: la desaceleración comenzó antes de 2014. Commodities, productividad e inversión en I+D.</p><p class="meta">Otro Pulso · 27 de junio de 2026</p></a>
+      <a class="card rv" href="#art-reformas"><span><span class="tag">ANÁLISIS</span></span><h3>Reforma tributaria 2014 y 2026</h3><p>Objetivos y costos fiscales de las reformas de Bachelet y Kast, con cifras de Hacienda y Dipres.</p><p class="meta">Otro Pulso · 23 de junio de 2026</p></a>
+      <a class="card rv" href="#art-sedini"><span><span class="tag">ANÁLISIS</span></span><h3>¿Mara Sedini, la posible primera baja del gobierno?</h3><p>Cuatro episodios que explican el desgaste de la vocería en las primeras semanas de gestión.</p><p class="meta">Otro Pulso · 3 de abril de 2026</p></a>
+      <a class="card rv" href="#art-crisis"><span><span class="tag">ANÁLISIS</span></span><h3>¿Se está fabricando la crisis que se prometió combatir?</h3><p>El debate sobre la caja fiscal, el ajuste al Mepco y el alza de los combustibles.</p><p class="meta">Otro Pulso · 1 de abril de 2026</p></a>
+    </div>
+    <div class="more rv"><a class="btn sec" href="#publicaciones" id="vermas">Ver todas las publicaciones</a></div>
+  </div>
+</section>
+
+<!-- ===== COLABORAR ===== -->
+<section class="collab" id="contacto">
+  <div class="wrap">
+    <h2 class="sec-title rv">¿Tienes algo que decir?</h2>
+    <div class="rv">
+      <p>En Otro Pulso creemos que el debate público se enriquece con nuevas ideas y perspectivas. Si tienes una propuesta de columna o un tema que consideras importante discutir, nos interesa conocerlo.</p>
+      <p>Escríbenos con un resumen de tu idea y una breve presentación. Estamos abiertos a propuestas de personas de distintos ámbitos y trayectorias.</p>
+      <a class="btn" href="mailto:otropulso7@gmail.com?subject=Propuesta%20de%20columna">Enviar una columna</a>
+      <p style="margin-top:.8rem">otropulso7@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REGISTRO DE CORREO ===== -->
+<section class="reg" id="registro">
+  <div class="wrap">
+    <h2 class="sec-title rv">Mantente al tanto de Otro Pulso.</h2>
+    <p class="rv">Registra tu correo electrónico y recibe directamente en tu bandeja de entrada nuestras últimas publicaciones, análisis y columnas.</p>
+    <!-- Preparado para integrar un servicio de contactos: cambiar action/method o conectar el fetch en el script -->
+    <form class="rv" id="form-registro" novalidate action="#" method="post">
+      <input type="email" name="email" id="email" placeholder="tu@correo.cl" aria-label="Correo electrónico" autocomplete="email">
+      <button class="btn" type="submit">Registrar mi correo</button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+    <p style="font-size:.8rem;opacity:.7">Demostración visual: por ahora el formulario no guarda direcciones.</p>
+  </div>
+</section>
+
+<!-- ===== REDES ===== -->
+<section class="social">
+  <div class="wrap">
+    <h2 class="sec-title rv" style="font-size:2.4rem">Síguenos</h2>
+    <p class="rv">Sigue a Otro Pulso en redes sociales para conocer nuestras publicaciones y sumarte a la conversación.</p>
+    <ul class="rv">
+      <li><a href="https://www.instagram.com/ced.chile?knvt=djk4amtkbTY1cXZ6" target="_blank" rel="noopener">Instagram</a></li>
+      
+      
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- ===== ARTÍCULOS ===== -->
+<article class="articulo" id="articulo">
+  <div class="ah"><div class="wrap">
+    <a href="#publicaciones" style="color:var(--amarillo);font-weight:600;text-decoration:none">← Volver a publicaciones</a><br><br>
+    <span class="tag">ANÁLISIS</span>
+    <h1>¿La reforma de Bachelet frenó el crecimiento?</h1>
+    <p class="sub">Análisis de un sesgo</p>
+    <p class="meta" style="margin-top:1rem">Otro Pulso · 27 de junio de 2026</p>
+  </div></div>
+  <div class="cover"><img src="assets/portada-reforma.jpg" alt="Promulgación de la Reforma Tributaria"></div>
+  <div class="art">
+    <p class="lead">Una de las principales críticas a la Reforma Tributaria de 2014 fue su posible impacto sobre el crecimiento. ¿Qué dice la evidencia?</p>
+    <h2>Hipótesis y evidencia</h2>
+    <p>Sus detractores sostuvieron que el aumento de la carga tributaria —especialmente el alza gradual del impuesto de primera categoría, de 20% a 27%— desincentivó la inversión y contribuyó a la desaceleración de la economía.</p>
+    <p>Sin embargo, el precio del cobre cayó casi 50% desde su máximo de USD 4,5 por libra (febrero de 2011) hasta USD 2,3 (agosto de 2015), según documenta el FMI. Perú, Australia y Nueva Zelanda, con estructuras tributarias muy distintas entre sí y distintas a la chilena, siguieron trayectorias de crecimiento prácticamente idénticas en el mismo período.</p>
+    <h2>Evolución del PIB y fin del superciclo</h2>
+    <figure><img src="assets/graficos/pib-superciclo.png" width="1600" height="861" loading="lazy" alt="Gráfico de evolución del PIB"><figcaption>Producto interno bruto, 2010–2025. Fuente: Banco Central.</figcaption></figure>
+    <p>Los datos muestran que el PIB comenzó a desacelerarse antes de 2014, previo a la implementación de la reforma.</p>
+    <h2>¿Cuándo desaceleró el crecimiento?</h2>
+    <figure><img src="assets/graficos/ingreso-percapita-bachelet.png" width="1600" height="1183" loading="lazy" alt="Gráfico de ingreso per cápita presentado por el Ministro Quiroz"><figcaption>Gráfico presentado por el Ministro Quiroz. Fuente: Ministerio de Hacienda.</figcaption></figure>
+    <p>El gráfico sitúa el punto de inflexión en 2014, año en que se presentó la reforma, sugiriendo una relación entre ambos hechos. Pero la desaceleración —de 5% promedio anual (2004–2012) a 2% (2014–2019)— coincide con el fin del superciclo de commodities (2003–2014).</p>
+    <h2>Productividad: con y sin minería</h2>
+    <figure><img src="assets/graficos/ptf-productividad.png" width="1600" height="800" loading="lazy" alt="Productividad total de factores de Chile"><figcaption>PTF de Chile, 1990–2025 (índice 1990 = 100). Fuente: CNEP.</figcaption></figure>
+    <p>La desaceleración de la productividad agregada comenzó en 2005, nueve años antes de la reforma y siete antes del quiebre del IMACEC en 2012. Su origen fue el deterioro de la productividad minera, mientras el resto de la economía mantuvo un crecimiento sostenido.</p>
+    <h2>¿Qué viene después de los commodities?</h2>
+    <figure><img src="assets/graficos/inversion-id-ocde.png" width="1600" height="705" loading="lazy" alt="Inversión en I+D comparada con la OCDE"><figcaption>Inversión en I+D en la OCDE. Fuente: CORFO – InnovaChile.</figcaption></figure>
+    <p>Un determinante del problema estructural es el estancamiento tecnológico, científico y productivo. Chile invierte apenas 0,4% del PIB en I+D, mientras el promedio OCDE se acerca al 3%.</p>
+    <h2>Conclusión</h2>
+    <p>Durante décadas, Chile creció apoyado en los recursos naturales y el superciclo de los commodities. Ese modelo permitió avanzar en desarrollo y calidad de vida, pero también redujo los incentivos para buscar nuevas vías.</p>
+    <p class="quote">El desafío no es abandonar nuestros recursos naturales, sino aprovecharlos para financiar el siguiente salto de desarrollo del país.</p>
+    <h2>Fuentes</h2>
+    <ul class="fuentes">
+      <li>Ministerio de Hacienda. Boletín N.º 18.216-05.</li>
+      <li>Ministerio de Hacienda. Presentación ante la Comisión de Hacienda (08-06-2026).</li>
+      <li>Biblioteca del Congreso Nacional (Historia de la Ley N.º 20.780); Dipres; Consejo Fiscal Autónomo.</li>
+      <li>CEP. Puntos de Referencia N.º 470 (2017).</li>
+      <li>Banco Central de Chile. Evolución del PIB de Chile.</li>
+      <li>CNEP. Comisión Nacional de Evaluación y Productividad.</li>
+      <li>CORFO – InnovaChile. Data Innovación: Chile en el Mundo.</li>
+    </ul>
+    <div class="share"><button class="btn sec" id="copiar">Copiar enlace</button><button class="btn sec" id="compartir">Compartir</button><a class="btn" href="#publicaciones">Volver a publicaciones</a></div>
+    <p id="msg2" role="status" style="font:.9rem var(--sans);color:var(--gris)"></p>
+  </div>
+</article>
+
+<article class="articulo" id="art-sedini">
+  <div class="ah"><div class="wrap">
+    <a href="#publicaciones" style="color:var(--amarillo);font-weight:600;text-decoration:none">← Volver a publicaciones</a><br><br>
+    <span class="tag">ANÁLISIS</span>
+    <h1>¿Mara Sedini, la posible primera baja del gobierno?</h1>
+    
+    <p class="meta" style="margin-top:1rem">Otro Pulso · 3 de abril de 2026</p>
+  </div></div>
+  <div class="cover"><img src="assets/sedini-portada.jpg" alt="Mara Sedini hablando ante un micrófono"></div>
+  <div class="art">
+    <h2>La corta luna de miel</h2>
+    <p>El gobierno de José Antonio Kast aún no cumple un mes de gestión, pero su nivel de aprobación ya muestra una caída significativa. Según la encuesta Cadem, pasó de 51% a 43%, y es el presidente cuya desaprobación supera a su aprobación en el menor tiempo registrado en los últimos años: apenas dos semanas.</p>
+    <p>Parte importante de las críticas ha estado marcada por el manejo comunicacional. La secretaria general de gobierno registra 51% de desaprobación y 42% de aprobación en la última encuesta, un escenario complejo para el Ejecutivo.</p>
+    <p class="src">Fuente: Encuesta Cadem (29-03).</p>
+    <h2>Chile: ¿un Estado en quiebra según Sedini?</h2>
+    <p>Uno de los mayores costos políticos vino del manejo comunicacional ante el alza de combustibles y el ajuste al Mepco. La vocería publicó un post afirmando que “Chile está en quiebra” y que la caja estaba “completamente vacía”. La reacción fue inmediata: críticas por difundir información falsa desde canales oficiales, lo que profundizó la crisis comunicacional.</p>
+    <p class="src">Fuente: Cooperativa, “‘Un Estado en quiebra’: Gobierno borró publicación y Contraloría ofició a Segegob” (25-03).</p>
+    <p>Chile no se encuentra en un estado de quiebra. Afirmaciones de ese tipo, especialmente desde canales oficiales, constituyen información falsa que puede dañar seriamente la confianza en la economía y en las instituciones. Chile mantiene una clasificación de riesgo A2 con perspectiva estable, lo que refleja solidez institucional y responsabilidad fiscal. Difundir lo contrario es incorrecto y puede afectar la percepción internacional y la estabilidad económica.</p>
+    <h2>Error y fracaso</h2>
+    <p>La ministra vocera generó controversia al afirmar que Galvarino Apablaza estaba condenado por el asesinato de Jaime Guzmán, cuando en realidad consta como acusado y no ha sido juzgado en Chile. Posteriormente rectificó en redes sociales, pero atribuyó las críticas a un “aprovechamiento político”, lo que reabrió cuestionamientos sobre la precisión de la comunicación oficial.</p>
+    <h2>Filtración de minutas</h2>
+    <p>La filtración de minutas en menos de 24 horas dejó en evidencia fallas graves en la Secretaría de Comunicaciones: expuso estrategias y respuestas oficiales antes de los puntos de prensa y debilita la credibilidad del gobierno.</p>
+    <p>Más preocupante aún, pese a contar con lineamientos claros, la ministra ha cometido errores reiterados al comunicar: ha entregado cifras incorrectas y, en varias ocasiones, información errada. Esto refleja una vocería poco sólida y genera dudas sobre la seriedad con que se manejan temas sensibles.</p>
+    <figure><img src="assets/graficos/sedini-minutas-filtradas.png" width="1408" height="1702" loading="lazy" alt="Fragmentos de las minutas filtradas de la Secretaría de Comunicaciones"><figcaption>Fragmentos de las minutas filtradas. Fuente: Publimetro (24-03).</figcaption></figure>
+    <h2>Fuentes</h2>
+    <ul class="fuentes"><li>Encuesta Cadem (29-03).</li><li>Cooperativa, “‘Un Estado en quiebra’: Gobierno borró publicación y Contraloría ofició a Segegob” (25-03).</li><li>Ministerio de Hacienda, Gobierno de Chile (2025).</li><li>Cooperativa, “Mara Sedini rectifica su error sobre Apablaza y acusa aprovechamiento político” (02-04).</li><li>Publimetro, “Filtraciones en Secom exponen estrategia del Gobierno por combustibles y retiro de apoyo a Bachelet en la ONU” (24-03).</li></ul>
+    <div class="share"><a class="btn" href="#publicaciones">Volver a publicaciones</a></div>
+  </div>
+</article>
+
+<article class="articulo" id="art-reformas">
+  <div class="ah"><div class="wrap">
+    <a href="#publicaciones" style="color:var(--amarillo);font-weight:600;text-decoration:none">← Volver a publicaciones</a><br><br>
+    <span class="tag">ANÁLISIS</span>
+    <h1>Reforma tributaria 2014 y 2026</h1>
+    <p class="sub">Objetivos y costos fiscales</p>
+    <p class="meta" style="margin-top:1rem">Otro Pulso · 23 de junio de 2026</p>
+  </div></div>
+  <div class="cover"><img src="assets/reformas-portada.jpg" alt="José Antonio Kast y Michelle Bachelet"></div>
+  <div class="art">
+    <h2>Resumen de ambas reformas</h2>
+    <p><b>Michelle Bachelet (2014).</b> Motivación: financiar una reforma educacional integral y reducir las brechas de desigualdad estructural. Medidas clave: aumento gradual del impuesto de primera categoría (IDPC) de 20% a 25% (atribuido) o 27% (semi-integrado); fin del FUT, para gravar las utilidades devengadas y no solo los retiros; y desintegración parcial, que permite a los dueños usar solo el 65% del impuesto pagado por la empresa como crédito.</p>
+    <p><b>José Antonio Kast (2026).</b> Motivación: revertir el estancamiento económico (bajo crecimiento y caída de la inversión). Medidas clave: rebaja gradual del IDPC de 27% a 23% para recuperar competitividad; reintegración total, con el 100% del impuesto pagado por la empresa como crédito para el propietario; y agilización normativa, con simplificación de permisos y un Estatuto de Invariabilidad Tributaria por 25 años.</p>
+    <h2>El “costo” de la reforma 2014</h2>
+    <p>El ministro Quiroz atribuye la desaceleración económica al costo ex post de la reforma tributaria, con tres argumentos: la recaudación real se mantuvo estancada en un promedio de 4% del PIB entre 2015 y 2025, pese al alza del IDPC; el crecimiento de la inversión cayó de un promedio de 7,4% anual (1994-2014) a 1,7% (2014-2025); y, al ritmo actual, el país tardaría 60 años en duplicar su PIB per cápita, cuando antes de 2014 lo hacía cada 20.</p>
+    <figure><img src="assets/graficos/reforma-2014-2026-pib-percapita.png" width="1600" height="1168" loading="lazy" alt="Gráfico del PIB per cápita"><figcaption>Fuente: Presentación del ministro de Hacienda, Jorge Quiroz, ante la Comisión de Hacienda (8 de junio de 2026).</figcaption></figure>
+    <h2>Megareforma de Kast 2026: el costo real</h2>
+    <p>El Informe Financiero de Dipres estima que las rebajas tributarias costarán USD 16.168 millones entre 2026 y 2031. Según el gobierno, el mayor crecimiento compensará parte de ese costo, pero sus propias cifras muestran que solo el 42% sería compensado, que el déficit adicional alcanzaría hasta 0,6% del PIB en 2028 y que quedaría una pérdida fiscal neta de USD 9.310 millones.</p>
+    <figure><img src="assets/reformas-tabla.jpg" alt="Tabla de costo fiscal 2026-2031"><figcaption>Cifras en millones de USD. Elaboración propia sobre la base del Informe Financiero N.º 84, Dipres (2026).</figcaption></figure>
+    <h2>Opinión</h2>
+    <p>Las reformas tributarias de 2014 y 2026 responden a contextos y diagnósticos muy distintos. La de Michelle Bachelet surgió en un escenario de mayor crecimiento y buscó generar ingresos permanentes para financiar políticas sociales, como la gratuidad en educación superior. La del gobierno de José Antonio Kast plantea que el estancamiento económico se explica, en parte, por las reformas impulsadas desde 2014, y propone reducir impuestos y regulaciones para reactivar la inversión.</p>
+    <p>Sin embargo, la evidencia empírica no permite atribuir la desaceleración principalmente a la reforma de 2014, ya que esta comenzó antes de su implementación y estuvo influida por factores externos e internos. Por ello, creo que la discusión está mal enfocada. Así como no existe evidencia concluyente de que una rebaja de impuestos, por sí sola, garantice un aumento de la inversión, sí existe certeza de que una menor recaudación implica menores recursos para financiar políticas sociales.</p>
+    <h2>Fuentes</h2>
+    <ul class="fuentes"><li>Ministerio de Hacienda.</li><li>Presentación del ministro de Hacienda, Jorge Quiroz, ante la Comisión de Hacienda (8 de junio de 2026).</li><li>Elaboración propia sobre la base del Informe Financiero N.º 84, Dipres (2026).</li></ul>
+    <div class="share"><a class="btn" href="#publicaciones">Volver a publicaciones</a></div>
+  </div>
+</article>
+
+<article class="articulo" id="art-mondaca">
+  <div class="ah"><div class="wrap">
+    <a href="#publicaciones" style="color:var(--amarillo);font-weight:600;text-decoration:none">← Volver a publicaciones</a><br><br>
+    <span class="tag">COLUMNA</span>
+    <h1>¿Por qué volvió a participar el 50% del estudiantado en las elecciones FECh?</h1>
+    <p class="sub">Una columna de Tomás Mondaca, Consejero FECH JGM.</p>
+    <p class="meta" style="margin-top:1rem">Tomás Mondaca, Consejero FECH JGM · 7 de agosto de 2026</p>
+  </div></div>
+  <div class="cover"><img src="assets/mondaca-portada.jpg" alt="Sede de la FECh durante una jornada nocturna"></div>
+  <div class="art">
+    <p>Me parece positivo el resultado, sin lugar a duda. Sin embargo, se plantea una interrogante: ¿cómo fue posible una participación tan alta cuando no solo no se llegaba ni de cerca a ese porcentaje, sino que la tendencia iba a la baja? A riesgo de quedarme corto con la exposición de resultados anteriores, en 2024 la participación en primera vuelta para las elecciones FECh fue de un 23%. En segunda vuelta, reafirmando la tendencia decreciente, fue un estrepitoso 9%. Posteriormente, en 2025 y con un proceso de reestructuración federativo, la participación en el Congreso FECh y en la votación del estatuto elaborado por el congreso fue de un escueto 19%, cuando se necesitaba un 30% de quórum, lo que dio como resultado la no validación del proceso.</p>
+    <p>Después de años de inestabilidad institucional de los órganos históricos de representación estudiantil de nuestra universidad, a principios del 2026 se logró constituir, nuevamente, la Federación de Estudiantes de la Universidad de Chile, con muchos de sus organismos regulares funcionando de manera estable. Es lamentable que sea llamativo —para bien— el hecho de una participación cercana al 50%. Hay quienes, de forma abstracta y con un cierto grado de tozudez para con la realidad, celebran este resultado aludiendo a la mayor participación estudiantil en 15 años.</p>
+    <p>La situación política en los espacios institucionales de representación estudiantil ha entrado en una nueva fase. Para comprender de forma adecuada el momento político que enfrentamos hoy, y para poder establecer con mayor claridad un horizonte común de posibilidades, es preciso reconocer de qué forma se ha gestado esta coyuntura.</p>
+    <p class="quote">La elección de Kast como presidente de la república influyó de forma decisiva en el proceso de toma de conciencia democrática del estudiantado.</p>
+    <p>Entonces, para responder a la pregunta que nos hemos planteado, propongo que la explicación de tan alto porcentaje obtenido en 2026 (50%) en un contexto de baja participación pasa más por los factores políticos de la coyuntura nacional que por un proceso inmanente de radicalización de la democracia universitaria.</p>
+    <p>Fundamentalmente, lo que planteo es que la elección de Kast como presidente de la república influyó de forma decisiva en el proceso de toma de conciencia democrática (de forma parcial) del estudiantado de nuestra universidad. A riesgo de establecer una consecuencia mecánica, sabiendo que un gran porcentaje de los estudiantes se encuentra en condición de gratuidad y sabiendo también la aplanadora neoliberal del gobierno, que sencillamente quita o reduce beneficios estudiantiles (derechos ganados a pulso), la reacción inmediata del estudiantado es ver la FECh como un espacio de resguardo y organización frente a la posibilidad de la ofensiva contra la educación pública.</p>
+    <p>Capitalizar el impulso democratizador que se está levantando en estos momentos, a través del regular funcionamiento de la Federación y la expresión de múltiples organizaciones a nivel de base de los estudiantes, impone que estemos a la altura de poder dejar planteado el problema de la triestamentalidad como utopía: no aquella imposible, sino la que pensaba Galeano, aquella utopía que sirve para caminar. Lo sucesivo es preguntarnos: ¿está el estudiantado en condiciones para algo de estas características? ¿Las condiciones de participación seguirán como están actualmente o la tendencia a la baja se seguirá imponiendo? ¿Estamos listos los estudiantes para establecer un diálogo y acción conjunta con los funcionarios y trabajadores de la universidad?</p>
+    <p>Para finalizar, me gustaría dejar planteado un tema esbozado al comienzo de la columna. Esta nueva fase tiene su historicidad más próxima en lo relatado anteriormente; sin embargo, representa también un proceso de acumulación que, como estudiantes, no debemos dejar que se diluya. Plantearnos estas preguntas nos invita a reflexionar y tomar acción. Estar a la altura de esa posibilidad dependerá exclusivamente de nosotros, los estudiantes.</p>
+    <figure style="max-width:260px;margin:2rem 0 .5rem"><img src="assets/mondaca-retrato.jpg" alt="Retrato de Tomás Mondaca"><figcaption><b>Tomás Mondaca</b>, Consejero FECH JGM.</figcaption></figure>
+    <div class="share"><a class="btn" href="#publicaciones">Volver a publicaciones</a></div>
+  </div>
+</article>
+
+<article class="articulo" id="art-cep">
+  <div class="ah"><div class="wrap">
+    <a href="#publicaciones" style="color:var(--amarillo);font-weight:600;text-decoration:none">← Volver a publicaciones</a><br><br>
+    <span class="tag">ANÁLISIS</span>
+    <h1>¿A quién contrataríamos para administrar Chile?</h1>
+    <p class="sub">Análisis de la encuesta CEP: el perfil de gobernante</p>
+    <p class="meta" style="margin-top:1rem">Javiera Correa Baeza · 30 de junio de 2026</p>
+  </div></div>
+  <div class="cover"><img src="assets/cep-portada.jpg" alt="La Moneda y dos figuras políticas"></div>
+  <div class="art">
+    <h2>Resultados de la encuesta CEP</h2>
+    <p>La última encuesta CEP dejó una señal interesante sobre lo que los chilenos parecen estar buscando en sus líderes. Un 66% de los encuestados afirmó preferir autoridades capaces de llegar a acuerdos, incluso si eso implica ceder posiciones. Al mismo tiempo, un 48% se mostró en desacuerdo con la afirmación de que el país estaría mejor mientras menos participe el Estado en la economía.</p>
+    <p>No son cifras aisladas. Reflejan una ciudadanía que parece valorar el pragmatismo, la gestión y la capacidad de resolver problemas por sobre la confrontación permanente.</p>
+    <p>Quizás por eso resulta llamativo observar quiénes aparecen entre las figuras políticas mejor evaluadas. Tomás Vodanovic lidera el listado con una imagen positiva cercana al 50%, mientras Franco Parisi se posiciona nuevamente entre los nombres más relevantes del escenario presidencial. Aunque representan proyectos políticos muy distintos, ambos parecen conectar con una demanda similar.</p>
+    <h2>Perfil de gobernante</h2>
+    <p>Esto abre una pregunta que rara vez forma parte del debate público. Si mañana hubiera que contratar a una persona para administrar una organización con millones de usuarios, miles de funcionarios y un presupuesto de cientos de miles de millones de dólares, ¿qué experiencia buscaríamos en su currículum? Probablemente liderazgo, capacidad de gestión, conocimientos de administración y experiencia tomando decisiones complejas. Sin embargo, cuando elegimos Presidente, pocas veces analizamos el cargo desde esa perspectiva.</p>
+    <p>Chile ha sido gobernado por militares, abogados, médicos, profesores, cientistas sociales y dirigentes estudiantiles. Ninguna de esas profesiones garantiza una buena gestión ni constituye un impedimento para gobernar. Sin embargo, resulta legítimo preguntarse si la formación profesional de quienes aspiran a La Moneda guarda relación con los desafíos de un país cuya estabilidad depende en gran medida del crecimiento, la inversión, el comercio internacional y la productividad.</p>
+    <p>La respuesta habitual es que un país no es una empresa. Y es cierto. Un Estado existe para generar bienestar social y no para maximizar utilidades. Pero ambos comparten responsabilidades fundamentales: administran recursos escasos, enfrentan crisis, manejan presupuestos, priorizan gastos y dependen de la confianza para funcionar. Un error de gestión puede comprometer el futuro de una empresa. Un error de gestión pública puede afectar la vida de millones de personas.</p>
+    <p class="quote">Un error de gestión pública puede afectar la vida de millones de personas.</p>
+    <p>Tal vez por eso la discusión ya no sea si Chile necesita más políticos o más técnicos. La verdadera pregunta parece ser otra: ¿qué combinación de liderazgo, capacidad de gestión y conocimiento técnico requiere quien aspire a dirigir una de las economías más abiertas de América Latina? La CEP no entrega una respuesta definitiva, pero sí parece mostrar que cada vez más chilenos están comenzando a hacerse esa pregunta.</p>
+    <p style="font:italic .95rem var(--sans);color:var(--gris)"><b>Javiera Correa Baeza</b>, estudiante de la Facultad de Economía y Negocios de la Universidad de Chile y dirigenta estudiantil.</p>
+    <h2>Fuentes</h2>
+    <ul class="fuentes"><li>Encuesta CEP N.º 96, abril-mayo 2026 (10 de junio de 2026).</li></ul>
+    <div class="share"><a class="btn" href="#publicaciones">Volver a publicaciones</a></div>
+  </div>
+</article>
+
+<article class="articulo" id="art-crisis">
+  <div class="ah"><div class="wrap">
+    <a href="#publicaciones" style="color:var(--amarillo);font-weight:600;text-decoration:none">← Volver a publicaciones</a><br><br>
+    <span class="tag">ANÁLISIS</span>
+    <h1>¿Se está fabricando la crisis que se prometió combatir?</h1>
+    
+    <p class="meta" style="margin-top:1rem">Otro Pulso · 1 de abril de 2026</p>
+  </div></div>
+  <div class="cover"><img src="assets/crisis-portada.jpg" alt="Ministro de Hacienda Jorge Quiroz"></div>
+  <div class="art">
+    <h2>La caja fiscal, según Hacienda</h2>
+    <p>El ministro de Hacienda, Jorge Quiroz, instaló el debate al afirmar que la caja fiscal de diciembre de 2025 era de solo US$46 millones, un nivel muy por debajo de lo habitual. Sin embargo, no mencionó que en enero esta cifra ya había subido a US$1.406 millones, lo que generó cuestionamientos sobre si se presentó una visión incompleta de la situación fiscal.</p>
+    <p class="src">Fuente: Diario Financiero (13 de marzo de 2026).</p>
+    <h2>El ajuste al Mepco</h2>
+    <p>En este contexto, el gobierno utilizó el bajo nivel de caja como argumento para ajustar el Mepco, reduciendo el subsidio a los combustibles. Esto derivó en un aumento significativo en los precios, con alzas de hasta $580 por litro, generando un impacto directo en el costo de vida y presiones inflacionarias en la economía.</p>
+    <p class="src">Fuente: Diario Financiero (23 de marzo de 2026).</p>
+    <h2>Nuevos datos de Dipres</h2>
+    <p>Nuevos datos de Dipres muestran que la caja fiscal subió a US$3.617 millones en febrero, con un fuerte aumento en un mes. Este cambio se explica porque la caja fiscal es un indicador de corto plazo que varía según ingresos y gastos del Estado, por lo que puede cambiar rápidamente.</p>
+    <figure><img src="assets/graficos/crisis-tabla-tesoro.png" width="1600" height="764" loading="lazy" alt="Activos consolidados del Tesoro Público"><figcaption>Fuente: Reporte “Activos Consolidados del Tesoro Público”, Dipres, al 28 de febrero de 2026.</figcaption></figure>
+    <figure><img src="assets/graficos/crisis-caja-fiscal.png" width="1600" height="1204" loading="lazy" alt="Evolución de la caja fiscal del Gobierno Central"><figcaption>Evolución de la caja fiscal actualizada. Fuente: Dipres, BcCH.</figcaption></figure>
+    <h2>El debate político</h2>
+    <p>Hace unos días, la senadora Daniella Cicardini (Partido Socialista) pidió la renuncia del ministro de Hacienda, Jorge Quiroz, en plena sesión, tras el decreto que ajustó el Mepco y provocó alzas en los precios de los combustibles.</p>
+    <p class="src">Fuente: La Tercera (26 de marzo de 2026).</p>
+    <p>Con estos antecedentes, se ha intensificado el debate: algunos plantean incluso una posible acusación constitucional, cuestionando que se hayan tomado medidas de alto impacto basadas en información hoy discutida, afectando directamente a todos los chilenos.</p>
+    <h2>Fuentes</h2>
+    <ul class="fuentes"><li>Diario Financiero (13 y 23 de marzo de 2026).</li><li>Dipres, reporte “Activos Consolidados del Tesoro Público”, al 28 de febrero de 2026.</li><li>Dipres, Banco Central de Chile (evolución de la caja fiscal).</li><li>La Tercera (26 de marzo de 2026).</li></ul>
+    <div class="share"><a class="btn" href="#publicaciones">Volver a publicaciones</a></div>
+  </div>
+</article>
+
+<!-- ===== PIE ===== -->
+<footer>
+  <div class="wrap g">
+    <div><img src="assets/logo-cerebro.png" alt="Otro Pulso"><h3 style="font:700 1.5rem var(--serif)">Otro Pulso</h3><p style="max-width:30ch;opacity:.85">Ideas para comprender el presente.</p></div>
+    <div><h4>Navegación</h4><ul><li><a href="#inicio">Inicio</a></li><li><a href="#publicaciones">Publicaciones</a></li><li><a href="#quienes-somos">Quiénes somos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div><h4>Redes</h4><ul><li><a href="https://www.instagram.com/ced.chile?knvt=djk4amtkbTY1cXZ6" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    <div><h4>Contacto</h4><p>otropulso7@gmail.com</p></div>
+  </div>
+  <div class="wrap c">© 2026 Otro Pulso. Todos los derechos reservados.</div>
+</footer>
+
+<script>
+/* ===== Navegación: vista artículo vs. portada (por hash, funciona sin servidor) ===== */
+function ruta(){
+  var h=location.hash, el=h?document.getElementById(h.slice(1)):null, leyendo=!!(el&&el.classList.contains('articulo'));
+  document.querySelectorAll('.articulo').forEach(function(a){a.classList.toggle('activo',leyendo&&a===el)});
+  document.body.classList.toggle('leyendo',leyendo);
+  if(leyendo){window.scrollTo(0,0)}
+  else if(el){setTimeout(function(){el.scrollIntoView()},30)}
+  document.getElementById('menu').classList.remove('open');
+  observar();
+}
+window.addEventListener('hashchange',ruta);
+
+/* ===== Scroll reveal (difuminado que se aclara) ===== */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+function observar(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){io?io.observe(el):el.classList.add('in')})}
+
+/* ===== Menú móvil ===== */
+var b=document.querySelector('.burger');
+b.addEventListener('click',function(){var o=document.getElementById('menu').classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+/* ===== Registro de correo (solo validación; conectar aquí un servicio real) ===== */
+document.getElementById('form-registro').addEventListener('submit',function(e){
+  e.preventDefault();var i=document.getElementById('email'),m=document.getElementById('msg');
+  var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim());
+  i.classList.toggle('err',!ok);
+  m.textContent=ok?'Correo válido. (Demostración: aún no se guarda ni se envía.)':'Ingresa un correo electrónico válido.';
+  /* TODO: fetch('URL_DEL_SERVICIO',{method:'POST',body:JSON.stringify({email:i.value})}) */
+});
+
+/* ===== Compartir / copiar enlace ===== */
+function aviso(t){document.getElementById('msg2').textContent=t}
+document.getElementById('copiar').addEventListener('click',function(){
+  var url=location.href;
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){aviso('Enlace copiado.')},function(){prompt('Copia este enlace:',url)})
+});
+document.getElementById('compartir').addEventListener('click',function(){
+  if(navigator.share){navigator.share({title:document.title,url:location.href})}else{aviso('Tu navegador no admite compartir; usa "Copiar enlace".')}
+});
+
+/* ===== Enlaces provisionales y "Ver todas" (aún sin página de listado) ===== */
+document.querySelectorAll('[data-prov]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();alert('Enlace provisional: reemplazar por la cuenta real.')})});
+document.getElementById('vermas').addEventListener('click',function(e){e.preventDefault();alert('Página de listado completo pendiente (maqueta v1).')});
+
+ruta();
+</script>
+</body>
+</html>
